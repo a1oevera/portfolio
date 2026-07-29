@@ -169,7 +169,7 @@ h2 .hl{
 }
 
 /* ---------- sticker cards (projects) ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:34px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:34px;align-items:start}
 .card{
   background:#fff;
   border:3.5px solid var(--ink);
@@ -218,21 +218,48 @@ h2 .hl{
   transition:transform .12s ease;
 }
 .card-links a:hover{transform:rotate(-2deg) translateY(-2px)}
+.card-video{margin:4px 0 14px;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}
+.card-video video{display:block;width:100%;height:auto}
 
-/* ---------- art gallery ---------- */
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:38px 30px}
+/* ---------- art gallery (free-drag corkboard) ---------- */
+.gallery{
+  position:relative;
+  width:100%;
+  height:640px;
+  border:4px solid var(--ink);
+  border-radius:14px;
+  box-shadow:7px 7px 0 var(--ink);
+  overflow:hidden;
+  background-color:#C9975A;
+  background-image:
+    radial-gradient(rgba(0,0,0,.16) 1.5px, transparent 1.6px),
+    radial-gradient(rgba(0,0,0,.12) 1px, transparent 1.1px),
+    radial-gradient(rgba(255,255,255,.10) 1.5px, transparent 1.6px);
+  background-size:34px 34px, 22px 22px, 46px 46px;
+  background-position:0 0, 11px 17px, 23px 6px;
+}
 .frame{
   background:#fff;
   border:3.5px solid var(--ink);
   padding:12px 12px 14px;
   box-shadow:6px 6px 0 var(--ink);
-  position:relative;
-  transition:transform .15s ease;
+  position:absolute;
+  width:230px;
+  max-width:60vw;
+  cursor:grab;
+  touch-action:none;
+  transition:transform .15s ease, box-shadow .15s ease;
 }
 .frame:nth-child(3n+1){transform:rotate(-2deg)}
 .frame:nth-child(3n+2){transform:rotate(1.6deg)}
 .frame:nth-child(3n){transform:rotate(-.8deg)}
-.frame:hover{transform:rotate(0) scale(1.03);z-index:2}
+.frame:hover{transform:rotate(0) scale(1.03);box-shadow:8px 9px 0 var(--ink);z-index:2}
+.frame.dragging{
+  cursor:grabbing;
+  z-index:50;
+  transition:none;
+  box-shadow:11px 13px 0 var(--ink);
+}
 /* tape strip */
 .frame::before{
   content:"";position:absolute;top:-14px;left:50%;
@@ -240,10 +267,13 @@ h2 .hl{
   transform:translateX(-50%) rotate(-3deg);
   background:rgba(255,197,61,.75);
   border:1.5px solid rgba(27,27,46,.25);
+  pointer-events:none;
 }
 .frame img{
   width:100%;height:auto;display:block;
   border:2.5px solid var(--ink);
+  pointer-events:none;
+  -webkit-user-drag:none;
 }
 /* instagram embeds under the gallery */
 .ig-caption{
@@ -275,6 +305,7 @@ h2 .hl{
 }
 .btn.alt{background:var(--blue)}
 .btn.plain{background:#fff;color:var(--ink)}
+.btn.insta{background:var(--yellow)}
 .btn:hover{transform:translate(2px,2px) rotate(-1deg);box-shadow:2px 2px 0 var(--ink)}
 
 footer{
@@ -288,6 +319,8 @@ footer{
   nav .links a{padding:6px 10px;font-size:.84rem}
   section{padding:64px 18px}
   .about-grid{grid-template-columns:1fr}
+  .frame{width:150px}
+  .gallery{height:820px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -336,6 +369,9 @@ footer{
       <h3>Burman Books Media Corp</h3>
       <span class="role">real client · full-stack redesign</span>
       <p>Redesigned a publisher's manually-updated static site into a dynamic React site with a self-serve admin area, so the client can manage his own catalogue — books, authors, and categories — without touching code.</p>
+      <div class="card-video">
+        <video src="videos/burman-preview.mp4" poster="videos/burman-poster.jpg" autoplay muted loop playsinline></video>
+      </div>
       <div class="chips">
         <span>React</span><span>Express</span><span>PostgreSQL</span><span>Figma</span><span>Auth</span>
       </div>
@@ -364,6 +400,9 @@ footer{
       <h3>Sixhearts Foundation</h3>
       <span class="role">real client · non-profit site</span>
       <p>Site for a non-profit that resells donated goods and gives the proceeds to a rotating roster of charities. Covers the mission, how to donate, and the current and upcoming causes — built to be easy for the founder to keep updated.</p>
+      <div class="card-video">
+        <video src="videos/sixhearts-preview.mp4" poster="videos/sixhearts-poster.jpg" autoplay muted loop playsinline></video>
+      </div>
       <div class="chips">
         <span>HTML/CSS/JS</span><span>GitHub Pages</span><span>Custom domain</span>
       </div>
@@ -379,24 +418,24 @@ footer{
 
 <!-- ============ ART ============ -->
 <section id="art">
-  <span class="eyebrow">the fun part →</span><br>
+  <span class="eyebrow">drag these around →</span><br>
   <h2><span class="hl">art</span></h2>
 
   <!-- images live in the art/ folder next to this file — keep them together when hosting -->
   <div class="gallery">
-    <figure class="frame">
+    <figure class="frame" data-art-id="fridge">
       <img src="art/fridge.jpg" alt="Digital painting of a girl with a black bob looking back over her shoulder from an open fridge, holding an aloe vera drink">
     </figure>
-    <figure class="frame">
+    <figure class="frame" data-art-id="kirby">
       <img src="art/kirby.jpg" alt="Traditional painting of Kirby inhaling apples in front of Whispy Woods">
     </figure>
-    <figure class="frame">
+    <figure class="frame" data-art-id="cowboy">
       <img src="art/cowboy.jpg" alt="Digital painting of a girl in a cowboy hat crouching and pointing finger guns at the viewer">
     </figure>
-    <figure class="frame">
+    <figure class="frame" data-art-id="headphones">
       <img src="art/headphones.jpg" alt="Grayscale digital portrait study of a girl with an updo, hair clips, and headphones">
     </figure>
-    <figure class="frame">
+    <figure class="frame" data-art-id="sunglasses">
       <img src="art/sunglasses.jpg" alt="Grayscale digital portrait study of a girl in rectangular sunglasses with a hand resting on her head">
     </figure>
   </div>
@@ -425,6 +464,7 @@ footer{
         <a class="btn" href="mailto:v.verahoang@gmail.com">email me</a>
         <a class="btn alt" href="https://www.linkedin.com/in/vera-hoang-2232b2357/" target="_blank" rel="noopener">linkedin</a>
         <a class="btn plain" href="https://github.com/a1oevera" target="_blank" rel="noopener">github</a>
+        <a class="btn insta" href="https://www.instagram.com/a1oevera" target="_blank" rel="noopener">instagram</a>
       </div>
     </div>
 
@@ -458,6 +498,78 @@ footer{
       p.style.transform = 'translate(calc(-50% + '+(Math.cos(ang)*dist)+'px), calc(-50% + '+(Math.sin(ang)*dist)+'px))';
     });
   }, {passive:true});
+})();
+
+// free-drag corkboard for the art gallery, bounded to the board and saved per-browser in localStorage
+(function(){
+  var gallery = document.querySelector('.gallery');
+  if (!gallery) return;
+  var frames = Array.prototype.slice.call(gallery.querySelectorAll('.frame'));
+  var STORAGE_KEY = 'vera-art-layout-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { saved = {}; }
+
+  // approximate the old grid layout as the default arrangement
+  var defaults = {
+    fridge:      { leftPct: 0,  top: 20  },
+    kirby:       { leftPct: 24, top: 46  },
+    cowboy:      { leftPct: 48, top: 10  },
+    headphones:  { leftPct: 74, top: 24  },
+    sunglasses:  { leftPct: 0,  top: 340 }
+  };
+
+  function clamp(frame, left, top) {
+    var maxLeft = Math.max(0, gallery.clientWidth - frame.offsetWidth);
+    var maxTop = Math.max(0, gallery.clientHeight - frame.offsetHeight);
+    return {
+      left: Math.min(Math.max(left, 0), maxLeft),
+      top: Math.min(Math.max(top, 0), maxTop)
+    };
+  }
+
+  function place(frame){
+    var id = frame.dataset.artId;
+    var pos = saved[id] || defaults[id] || { leftPct: 0, top: 0 };
+    var target = clamp(frame, pos.leftPct / 100 * gallery.clientWidth, pos.top);
+    frame.style.left = target.left + 'px';
+    frame.style.top = target.top + 'px';
+  }
+
+  frames.forEach(place);
+
+  var active = null, startX, startY, startLeft, startTop;
+
+  frames.forEach(function(frame){
+    frame.addEventListener('pointerdown', function(e){
+      active = frame;
+      startX = e.clientX; startY = e.clientY;
+      startLeft = frame.offsetLeft; startTop = frame.offsetTop;
+      frame.setPointerCapture(e.pointerId);
+      frame.classList.add('dragging');
+    });
+    frame.addEventListener('pointermove', function(e){
+      if (active !== frame) return;
+      var target = clamp(frame, startLeft + e.clientX - startX, startTop + e.clientY - startY);
+      frame.style.left = target.left + 'px';
+      frame.style.top = target.top + 'px';
+    });
+    function endDrag(e){
+      if (active !== frame) return;
+      active = null;
+      frame.classList.remove('dragging');
+      saved[frame.dataset.artId] = {
+        leftPct: frame.offsetLeft / gallery.clientWidth * 100,
+        top: frame.offsetTop
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    }
+    frame.addEventListener('pointerup', endDrag);
+    frame.addEventListener('pointercancel', endDrag);
+  });
+
+  window.addEventListener('resize', function(){
+    frames.forEach(place);
+  });
 })();
 </script>
 
