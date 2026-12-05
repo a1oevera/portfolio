@@ -16,7 +16,7 @@ window.SITE = {
   //   2. in its settings, under "connect services", connect spotify and turn on recording listens
   //   3. put your listenbrainz username below. it's used instead of last.fm once it's set
   music: {
-    nowPlayingUrl: "https://now-playing.v-verahoang.workers.dev", // my spotify worker (worker/now-playing.js); listenbrainz is the backup
+    nowPlayingUrl: "https://now-playing.a1oevera.workers.dev", // my spotify worker (worker/now-playing.js); listenbrainz is the backup
     listenbrainzUser: "a1oevera", // your listenbrainz username
     lastfmUser: "a1oevera", // your last.fm username (only used if listenbrainzUser isn't set)
     lastfmKey: "cb71b4e2d40a6f9258ad108516931fda", // your last.fm api key
