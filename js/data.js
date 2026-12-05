@@ -59,7 +59,7 @@ window.PROJECTS = [
     live: "https://burmanbooks.com/",
     page: {
       when: "2026",
-      role: "real client · full stack redesign",
+      role: "local publishing house · full stack redesign",
       why: "burman books media corp is a toronto publisher. its old site was static and updated by hand, so every new book meant someone editing code.",
       what: [
         "i redesigned it as a dynamic react site with a self-serve admin area, so the client manages his own catalogue (books, authors and categories) without touching code.",
