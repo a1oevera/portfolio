@@ -260,6 +260,16 @@ a.work-frame { text-decoration: none; }
 .work-arrow svg, .lb-controls svg, .lb-close svg { display: block; width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .work-arrow.prev { left: calc(12px - var(--gutter)); }
 .work-arrow.next { right: calc(12px - var(--gutter-r)); }
+
+/* phones: cards a bit smaller, so a good chunk of the next one peeks in from the right and it's clear the row swipes */
+@media (max-width: 600px) {
+  .work-wrap { --card-w: calc(100vw - 100px); }
+  .work-row { gap: 16px; }
+  .work-caption { gap: 6px; padding-top: 12px; }
+  .work-caption h3 { font-size: 24px; }
+  .work-about { font-size: 18px; }
+  .work-meta { font-size: 15px; }
+}
 .work-arrow:disabled { opacity: 0; pointer-events: none; }
 @media (hover: none) { .work-arrow { display: none; } }
 

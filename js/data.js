@@ -52,7 +52,7 @@ window.PROJECTS = [
     preview: "assets/previews/burman-preview.mp4",
     poster: "assets/projects/book/homepage.webp",
     drawing: "assets/drawings/item-book.svg",
-    about: "a full stack website redesign for a real client",
+    about: "a full stack website redesign for a local publishing house",
     tech: ["react", "express", "postgresql", "figma", "auth"],
     status: "shipped",
     github: null, // the repo (a1oevera/burman-books) is private
