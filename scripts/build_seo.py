@@ -4,6 +4,9 @@
     (title, description, link previews, favicon, structured data)
   - sitemap.xml, with lastmod = when the site last changed (needs "url" in seo.json)
   - robots.txt
+  - a fingerprint on every css/js link in index.html and project.html (css/style.css?v=1a2b3c4d), made
+    from the file's contents. browsers keep those files for hours, so a changed file needs a new address
+    for visitors to get it; the pages themselves are only kept for 10 minutes
 
 Runs on its own after Claude Code edits a file in this folder (a PostToolUse hook in
 ~/.claude/settings.json calls it with --hook). Run it by hand after editing files yourself:
@@ -13,6 +16,7 @@ Runs on its own after Claude Code edits a file in this folder (a PostToolUse hoo
 Only writes a file when its contents actually change.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -76,6 +80,18 @@ def project_ids():
         if m:
             ids += re.findall(r'^    id: "([^"]+)"', m.group(1), re.M)
     return ids
+
+
+def fingerprint_assets(page):
+    """css/x.css -> css/x.css?v=<first 8 of the file's sha1>, for every local css/js link in the page."""
+    def stamp(m):
+        path = os.path.join(ROOT, m.group(2))
+        try:
+            digest = hashlib.sha1(open(path, "rb").read()).hexdigest()[:8]
+        except OSError:
+            return m.group(0)
+        return f'{m.group(1)}="{m.group(2)}?v={digest}"'
+    return re.sub(r'\b(src|href)="((?:css|js)/[^"?#]+\.(?:css|js))(?:\?v=[^"]*)?"', stamp, page)
 
 
 def write_if_changed(path, text):
@@ -167,8 +183,14 @@ def main():
     index_path = os.path.join(ROOT, "index.html")
     page = open(index_path, encoding="utf-8").read()
     new_page, n = re.subn(r"<!-- seo:start.*?<!-- seo:end -->", lambda _: head_block(cfg, url, links), page, flags=re.S)
-    if n and write_if_changed(index_path, new_page):
+    new_page = fingerprint_assets(new_page)
+    if write_if_changed(index_path, new_page):
         changed.append("index.html")
+    project_path = os.path.join(ROOT, "project.html")
+    if os.path.exists(project_path):
+        page = open(project_path, encoding="utf-8").read()
+        if write_if_changed(project_path, fingerprint_assets(page)):
+            changed.append("project.html")
 
     # 2. sitemap.xml (search engines need full addresses, so only once there's a url):
     #    the home page, then every project and extras page

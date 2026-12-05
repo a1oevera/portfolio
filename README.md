@@ -121,6 +121,7 @@ python3 scripts/prep_photos.py
 - the tags at the top of `index.html` between `<!-- seo:start -->` and `<!-- seo:end -->`: title, description, link previews for LinkedIn/iMessage/Slack, favicon, and structured data that tells Google the page is about you (school, team, and your github/linkedin once they're set in `js/data.js`)
 - `sitemap.xml`, with the date and time the site last changed
 - `robots.txt`, which points search engines at the sitemap
+- a fingerprint on every css/js link in `index.html` and `project.html` (`css/style.css?v=03c9bfa8`), made from the file's contents. Browsers keep css and js for 4 hours, so without it visitors could see old code for that long after a change. With it they get the new version within 10 minutes
 
 **It updates itself:** a hook in Claude Code (`~/.claude/settings.json`, PostToolUse on Edit|Write) runs the script after every file Claude changes in this folder, so the sitemap date is always current. It ignores files outside this folder. If you edit files yourself, run `python3 scripts/build_seo.py` afterwards. To turn the hook off, open `/hooks` in Claude Code.
 
