@@ -1,3 +1,5 @@
 .DS_Store
 # full-size originals stay local; the site uses assets/photos/
 /photos/
+# wrangler's scratch files from deploying the worker
+.wrangler/

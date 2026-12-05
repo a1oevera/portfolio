@@ -1,7 +1,9 @@
-// the "listening to" line under "currently". it asks listenbrainz (or last.fm) for the song you're
-// playing right now, or the last one you played, and links it to spotify. set it up in js/data.js
-// (SITE.music): listenbrainz is used when listenbrainzUser is set, last.fm otherwise. until then it
-// shows a TODO. if neither can be reached it shows SITE.music.fallback, or else just
+// the "listening to" line under "currently". it asks for the song you're playing right now, or the
+// last one you played, and links it to spotify. set it up in js/data.js (SITE.music). where it asks:
+//   1. nowPlayingUrl: my spotify worker (worker/now-playing.js), live to the minute
+//   2. if that's not set or doesn't answer: listenbrainz (listenbrainzUser), or last.fm without one.
+//      listenbrainz only hears from spotify every hour or two, and never knows what's playing right now
+// until one is set up it shows a TODO. if neither can be reached it shows SITE.music.fallback, or else just
 // "listening on spotify" and the spotify icon, and keeps checking so the song comes back on its own.
 (function () {
   "use strict";
@@ -11,16 +13,18 @@
   const cfg = (window.SITE && window.SITE.music) || {};
   const isTodo = (s) => !s || /^TODO/.test(String(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const useWorker = !isTodo(cfg.nowPlayingUrl);
   const useListenBrainz = !isTodo(cfg.listenbrainzUser);
-  const ready = useListenBrainz || (!isTodo(cfg.lastfmUser) && !isTodo(cfg.lastfmKey));
+  const useLastfm = !isTodo(cfg.lastfmUser) && !isTodo(cfg.lastfmKey);
+  const ready = useWorker || useListenBrainz || useLastfm;
   const EVERY = 60 * 1000; // check again once a minute while the page is open
   // a little spotify icon at the end of the line that jumps to your profile (SITE.music.spotify)
   const profile = isTodo(cfg.spotify) ? "" :
     ` <a class="np-spotify" href="${esc(cfg.spotify)}" target="_blank" rel="noopener" aria-label="my spotify" title="my spotify">` +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.4 9.6c3.1-1 6.6-.7 9.2.8M8 12.7c2.5-.7 5.2-.5 7.4.7M8.7 15.6c2-.5 4-.3 5.7.6"/></svg></a>';
 
-  function show(song, artist, now) {
-    const spotify = "https://open.spotify.com/search/" + encodeURIComponent(song + " " + artist);
+  function show(song, artist, now, url) {
+    const spotify = url || "https://open.spotify.com/search/" + encodeURIComponent(song + " " + artist);
     el.innerHTML =
       (now ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>listening to ' : "last listened to ") +
       `<a href="${esc(spotify)}" target="_blank" rel="noopener">${esc(song)}</a>` +
@@ -40,6 +44,13 @@
     const res = await fetch(url);
     if (!res.ok) throw new Error(url.split("/")[2] + " said " + res.status);
     return res.json();
+  }
+
+  // my worker: asks spotify itself, so it knows the song that's on right now and links straight to it
+  async function fromWorker() {
+    const t = await getJSON(cfg.nowPlayingUrl);
+    if (!t || !t.song) throw new Error("no song");
+    return t;
   }
 
   // listenbrainz: free, and needs no key. the song playing right now if there is one, or else the last one
@@ -66,12 +77,18 @@
   }
 
   async function update() {
-    try {
-      const t = await (useListenBrainz ? fromListenBrainz() : fromLastfm());
-      show(t.song, t.artist, t.now);
-    } catch (e) {
-      if (el.hidden) showFallback(); // keep the last song we showed rather than blanking it
+    const sources = [];
+    if (useWorker) sources.push(fromWorker);
+    if (useListenBrainz) sources.push(fromListenBrainz);
+    else if (useLastfm) sources.push(fromLastfm);
+    for (const source of sources) {
+      try {
+        const t = await source();
+        show(t.song, t.artist, t.now, t.url);
+        return;
+      } catch (e) { /* try the next one */ }
     }
+    if (el.hidden) showFallback(); // keep the last song we showed rather than blanking it
   }
 
   if (!ready) {

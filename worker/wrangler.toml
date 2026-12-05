@@ -1,0 +1,5 @@
+# the now-playing worker (see now-playing.js). deploy from this folder with: npx wrangler deploy
+name = "now-playing"
+main = "now-playing.js"
+compatibility_date = "2026-11-01"
+workers_dev = true

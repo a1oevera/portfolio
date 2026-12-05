@@ -80,15 +80,28 @@ Clicking a card's picture or title opens `project.html?p=<id>`, one page per car
 
 The "currently" list sits in the hero in `index.html`. Edit the frisbee and fruitbox lines there.
 
-The song line fills itself in from [ListenBrainz](https://listenbrainz.org) (or last.fm): `listening to <song>` (with little bouncing bars) while you're playing something, or `last listened to <song>` when you're not. The song links to a spotify search for it, a little spotify icon after it opens your profile (`SITE.music.spotify`), and the line checks again every minute. To turn it on:
+The song line fills itself in: `listening to <song>` (with little bouncing bars) while you're playing something on spotify, or `last listened to <song>` when you're not. The song links straight to it on spotify, a little spotify icon after it opens your profile (`SITE.music.spotify`), and the line checks again every minute.
 
-1. Make a ListenBrainz account at https://listenbrainz.org (you log in with a MusicBrainz account). It's free.
-2. In its settings, under "connect services", connect spotify and turn on recording listens, so it logs what you play.
-3. Put your ListenBrainz username in `listenbrainzUser` in `SITE.music` in `js/data.js`.
+It asks your own little server first: a Cloudflare Worker (`worker/now-playing.js`) that asks spotify what's on, so it's live to the minute from any device. Its address is `nowPlayingUrl` in `SITE.music` in `js/data.js`. It runs on your free Cloudflare account, and your spotify login is stored there as secrets, never in the site's files. Your side of it:
 
-last.fm still works if you'd rather use it (`lastfmUser` and `lastfmKey`), but since late 2026 its api only answers if the key's owner pays for last.fm pro: without it every request comes back "Pro Required". ListenBrainz is used whenever `listenbrainzUser` is set.
+- the spotify developer app "verahoang.ca now playing" at https://developer.spotify.com/dashboard (Web API, redirect URI `http://127.0.0.1:8888/callback`)
+- `~/.spotify-secret` (the app's client secret) and `~/.spotify-refresh` (your spotify login) on your mac, outside the site folder so they're never published
+- node in `~/.local/node`, for the `wrangler` tool that sends the worker to Cloudflare
 
-Until one of them is set up the line shows a grey TODO. If the song can't be fetched, it shows `SITE.music.fallback` if you set one, or else "listening on spotify" with the spotify icon, and the song comes back by itself once the service answers again.
+If the line ever gets stuck on an old song (say you changed your spotify password or removed the app's access), log in again and send the new login to Cloudflare:
+
+```sh
+cd ~/Documents/projects/portfolio
+python3 scripts/spotify_login.py 14c31e5b607f409ba92e30eb6c9399d6
+cd worker && export PATH="$HOME/.local/node/bin:$PATH"
+npx wrangler@4 secret put SPOTIFY_REFRESH_TOKEN < ~/.spotify-refresh
+```
+
+After editing `worker/now-playing.js`, send it with `npx wrangler@4 deploy` from the `worker` folder.
+
+If the worker doesn't answer, the line falls back to [ListenBrainz](https://listenbrainz.org) (`listenbrainzUser`), which logs your spotify plays. It's slower: it only hears from spotify every hour or two, and never knows what's playing right now, so it can only say "last listened to". last.fm still works too (`lastfmUser` and `lastfmKey`, used when there's no ListenBrainz username), but since late 2026 its api only answers if the key's owner pays for last.fm pro.
+
+Until one of them is set up the line shows a grey TODO. If none answer, it shows `SITE.music.fallback` if you set one, or else "listening on spotify" with the spotify icon, and the song comes back by itself once one answers again.
 
 ## photos
 
