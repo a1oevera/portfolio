@@ -64,6 +64,20 @@ def real_links():
     return links
 
 
+def project_ids():
+    """the id of every card in PROJECTS and EXTRAS in js/data.js, in order (each has its own project page)."""
+    try:
+        src = open(os.path.join(ROOT, "js", "data.js"), encoding="utf-8").read()
+    except OSError:
+        return []
+    ids = []
+    for name in ("PROJECTS", "EXTRAS"):
+        m = re.search(r"window\." + name + r"\s*=\s*\[(.*?)\n\];", src, re.S)
+        if m:
+            ids += re.findall(r'^    id: "([^"]+)"', m.group(1), re.M)
+    return ids
+
+
 def write_if_changed(path, text):
     try:
         if open(path, encoding="utf-8").read() == text:
@@ -156,17 +170,17 @@ def main():
     if n and write_if_changed(index_path, new_page):
         changed.append("index.html")
 
-    # 2. sitemap.xml (search engines need full addresses, so only once there's a url)
+    # 2. sitemap.xml (search engines need full addresses, so only once there's a url):
+    #    the home page, then every project and extras page
     sitemap_path = os.path.join(ROOT, "sitemap.xml")
     if url:
+        lastmod = last_changed().isoformat()
+        pages = [url + "/"] + [f"{url}/project.html?p={pid}" for pid in project_ids()]
         sitemap = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            "  <url>\n"
-            f"    <loc>{html.escape(url)}/</loc>\n"
-            f"    <lastmod>{last_changed().isoformat()}</lastmod>\n"
-            "  </url>\n"
-            "</urlset>\n"
+            + "".join(f"  <url>\n    <loc>{html.escape(p)}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>\n" for p in pages)
+            + "</urlset>\n"
         )
         if write_if_changed(sitemap_path, sitemap):
             changed.append("sitemap.xml")

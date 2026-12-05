@@ -111,7 +111,7 @@ python3 scripts/prep_photos.py
 
 **It updates itself:** a hook in Claude Code (`~/.claude/settings.json`, PostToolUse on Edit|Write) runs the script after every file Claude changes in this folder, so the sitemap date is always current. It ignores files outside this folder. If you edit files yourself, run `python3 scripts/build_seo.py` afterwards. To turn the hook off, open `/hooks` in Claude Code.
 
-**Before launch:** put your domain in `"url"` in `seo.json` (e.g. `"https://verahoang.com"`). Until then there's no `sitemap.xml`, and the preview image link is relative, which LinkedIn can't load. After deploying, submit `https://<your domain>/sitemap.xml` in Google Search Console.
+**Live at https://verahoang.ca** (`"url"` in `seo.json`). The sitemap at `https://verahoang.ca/sitemap.xml` lists the home page and every project page (one per card in `js/data.js`) and rebuilds itself when the site changes. Submit it once in Google Search Console so Google finds every page.
 
 **Share image:** `assets/og-image.png` (1200×630) is a screenshot of `scripts/og-image.html`. Edit that file, then remake the image:
 
