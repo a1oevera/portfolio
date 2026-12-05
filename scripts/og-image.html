@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- the link-preview picture (1200x630). to remake assets/og-image.png, see README "search and link previews" -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../css/font.css">
+<link rel="stylesheet" href="../css/font-title.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #ffffff; color: #1d1d1f; }
+  .card { position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 92px 96px; }
+  h1 { margin: 0; font: 700 128px/1 "Space Grotesk", sans-serif; letter-spacing: -0.03em; }
+  .name { position: relative; display: inline-block; }
+  .name svg { position: absolute; left: -4%; bottom: -16px; width: 108%; height: 30px; overflow: visible; }
+  p { margin: 0; font: 44px/1.3 "VeraFont", sans-serif; }
+  .lines { margin-top: 54px; }
+  .seeking { margin-top: 18px; }
+  .seeking::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; border: 4px solid #1d1d1f; border-radius: 50%; background: #ccccff; vertical-align: .02em; }
+  .toy { position: absolute; }
+  .spinner { width: 250px; right: 70px; top: 60px; rotate: 18deg; }
+  .key { width: 150px; height: 150px; right: 310px; bottom: 60px; rotate: 8deg; }
+  .key img { position: absolute; inset: 0; width: 100%; }
+  .butter { width: 210px; right: 60px; bottom: 70px; rotate: -6deg; }
+  .wave { position: absolute; left: 0; right: 0; bottom: 0; height: 22px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 10'%3E%3Cpath d='M0 5q10-7 20 0t20 0 20 0 20 0' fill='none' stroke='%23ccccff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center / 110px 14px; }
+</style></head>
+<body><div class="card">
+  <h1>hello, i’m <span class="name">vera<svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M5 15C48 6 118 20 195 9" fill="none" stroke="#ccccff" stroke-width="12" stroke-linecap="round"/></svg></span></h1>
+  <div class="lines">
+    <p>systems design engineering @ uwaterloo</p>
+    <p class="seeking">seeking summer 2027 internships</p>
+  </div>
+  <img class="toy spinner" src="../assets/drawings/fidget-spinner.svg" alt="">
+  <div class="toy key"><img src="../assets/drawings/fidget-clicker-cap.svg" alt=""><img src="../assets/drawings/fidget-clicker-base.svg" alt=""></div>
+  <img class="toy butter" src="../assets/drawings/fidget-butter.svg" alt="">
+  <div class="wave"></div>
+</div></body></html>

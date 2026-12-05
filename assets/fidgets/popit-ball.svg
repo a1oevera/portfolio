@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<!-- render: a silicone ball, lit from the top left. the bubbles sit on top (see BUBBLES in js/fidgets.js).
+     crisp shading, no gradients or blur: a hard-edged darker crescent, a thin rim of bounced light, a sharp highlight -->
+<defs>
+  <clipPath id="c"><circle cx="60" cy="60" r="54"/></clipPath>
+</defs>
+<circle cx="60" cy="60" r="54" fill="#94d8bb"/>
+<g clip-path="url(#c)">
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#c6efdd" stroke-width="3.2"/>
+  <circle cx="51" cy="50" r="54" fill="#c4eedb"/>
+</g>
+<circle cx="60" cy="60" r="53.6" fill="none" stroke="#6fb896" stroke-width=".9" opacity=".75"/>
+<ellipse cx="35" cy="27" rx="11" ry="5" fill="#fff" opacity=".75" transform="rotate(-38 35 27)"/>
+</svg>

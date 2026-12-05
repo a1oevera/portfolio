@@ -1,0 +1,362 @@
+/* @font-face rules: verafont in font.css, space grotesk bold in font-title.css */
+
+:root {
+  --paper: #ffffff;
+  --ink: #1d1d1f;
+  --ink-soft: #5c5c66;
+  --peri: #ccccff; /* the accent: underlines, shadows, tape */
+  --hl: #ccccff; /* fills that sit behind text: highlights, chips, the book cover */
+  --on-peri: #1d1d1f; /* text on a #ccccff sticker, same in both themes */
+  --link: #4b4bc8;
+  --pen-blue: #4b4bc8; /* the blue pen in draw mode */
+  --tint-mix: 62%; /* how strongly each project card's tint shows */
+  --tint-space: srgb; /* the colour space the tint is mixed in */
+  --tint-base: var(--paper); /* what the tint is mixed into */
+  /* everything is left-aligned: the text column (up to 928px wide) starts --gutter from the left of
+     the screen, and --gutter-r is whatever's left over on the right */
+  --gutter: clamp(16px, 8vw - 16px, 112px);
+  --gutter-r: max(16px, 100vw - var(--gutter) - 928px);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --line: 1px; /* every outline on the page: borders on cards, buttons, stickers and photos */
+  --hand: "VeraFont", "Chalkboard SE", "Segoe Print", system-ui, sans-serif;
+  /* titles: space grotesk bold (font-title.css). body and the handwritten bits
+     (resume sticker, project status stamps): verafont */
+  --title: "Space Grotesk", system-ui, sans-serif;
+  --title-weight: 700;
+  --title-tracking: -0.03em; /* the big headline. smaller titles open up, see h2 and h3 */
+  --body: var(--hand);
+}
+
+/* dark mode: black, with a rich periwinkle. the theme is picked by the script in <head>
+   and the moon button */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121214;
+  --ink: #ededf2;
+  --ink-soft: #a6a6b4;
+  --peri: #c2bcff;
+  --hl: #4a42a0; /* the same colour the drawings' #ccccff becomes in dark mode */
+  --link: #c8c3ff;
+  --pen-blue: #6f94ff; /* a real blue, so it doesn't match the periwinkle pen */
+  --tint-mix: 30%;
+  /* the card tints are mixed into a deep indigo (not the black page), in oklch, which turns them
+     into dusk tones (slate, mauve, rose, teal). mixed straight into black they go brown and olive */
+  --tint-space: oklch;
+  --tint-base: #191630;
+}
+/* drawings are image files, so dark mode recolours them with the #dark-ink filter at the top of
+   each page: white paper -> --paper, ink -> --ink, #ccccff -> --hl. if you change those three
+   colours above, the numbers in that filter need recomputing to match */
+:root[data-theme="dark"] img[src*="drawings/"] { filter: url(#dark-ink); }
+/* add class="keep-colours" to a drawing that should keep its real colours in dark mode
+   (it gets a light outline instead so it still reads on the dark page) */
+:root[data-theme="dark"] img.keep-colours { filter: drop-shadow(0 0 1px var(--ink)) drop-shadow(0 0 1px var(--ink)); }
+
+* { box-sizing: border-box; }
+
+/* holds the dark mode filter. not display: none, or firefox drops the filter */
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  position: relative; /* the draw layer covers the whole page */
+  font-family: var(--body);
+  font-size: 20px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color .3s, color .3s;
+}
+
+.wrap { max-width: 960px; margin-left: calc(var(--gutter) - 16px); margin-right: 0; padding-left: 16px; padding-right: 16px; }
+
+a { color: var(--link); text-decoration: underline wavy var(--peri); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+a:hover { text-decoration-color: var(--link); }
+
+:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; border-radius: 0; }
+
+button { font: inherit; color: inherit; }
+
+.hero h1, h2, .work-caption h3 {
+  font-family: var(--title); font-weight: var(--title-weight); letter-spacing: var(--title-tracking);
+}
+h2 { letter-spacing: -0.02em; }
+.work-caption h3 { letter-spacing: -0.01em; }
+.work-stamp { font-family: var(--hand); }
+
+.todo { color: var(--ink-soft); } /* placeholder text from js/data.js */
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; padding-top: clamp(72px, 14vh, 140px); padding-bottom: 40px; }
+/* the info on the left, the toy box beside it (css/play.css). when there isn't room for both, about
+   1200px wide and under, the box wraps onto its own line under the info */
+.hero.wrap { max-width: none; padding-right: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; }
+.hero-info { flex: 1 1 720px; min-width: 0; max-width: 928px; }
+.hero h1 { font-size: clamp(52px, 10vw, 96px); line-height: 1.05; margin: 0 0 24px; }
+.name { position: relative; display: inline-block; }
+.underline { position: absolute; left: -4%; bottom: -10px; width: 108%; height: 24px; overflow: visible; }
+.underline path {
+  fill: none; stroke: var(--peri); stroke-width: 9; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-on .9s .3s var(--ease-out) forwards;
+}
+@keyframes draw-on { to { stroke-dashoffset: 0; } }
+
+.hero-lines { list-style: none; padding: 0; margin: 0 0 44px; font-size: clamp(21px, 2.6vw, 26px); }
+.hero-lines li { margin: 4px 0; }
+
+/* "currently": a short list of what i'm up to (no label on screen). the music line comes from js/nowplaying.js */
+.currently { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 44px; }
+.currently-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 20px; color: var(--ink-soft); }
+/* a dot between each pair of items that are showing (the song is hidden until last.fm answers) */
+.currently-list li:not([hidden]) ~ li:not([hidden])::before { content: "·"; margin: 0 8px; color: var(--peri); font-weight: 700; }
+.currently-list li[hidden] { display: none; }
+.currently-list a { color: var(--ink); } /* the song and the game: ink, with the wavy underline */
+.now-playing { text-transform: lowercase; } /* song names match the rest of the page */
+.now-playing.todo { text-transform: none; }
+/* the spotify icon after the song: just the icon, like the contact links */
+.np-spotify {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; margin: -6px 0 -6px 2px; vertical-align: -5px;
+  color: var(--ink); text-decoration: none; transition: translate .15s, color .2s;
+}
+.currently-list .np-spotify { color: var(--ink); }
+.np-spotify:hover, .currently-list .np-spotify:hover { translate: 0 -2px; color: var(--link); }
+.np-spotify svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+/* three little bars that bounce while a song is playing right now */
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: .8em; margin-right: 6px; vertical-align: -.05em; }
+.eq i { width: 3px; height: 100%; background: var(--link); border-radius: 0; transform-origin: bottom; animation: eq .9s ease-in-out infinite alternate; }
+.eq i:nth-child(2) { animation-delay: -.3s; }
+.eq i:nth-child(3) { animation-delay: -.6s; }
+@keyframes eq { from { scale: 1 .25; } to { scale: 1 1; } }
+@media (prefers-reduced-motion: reduce) { .eq i { animation: none; scale: 1 .6; } }
+/* phones: one per line instead of wrapping mid-list */
+@media (max-width: 560px) {
+  .currently-list { flex-direction: column; }
+  .currently-list li:not([hidden]) ~ li:not([hidden])::before { content: none; }
+}
+.hero-lines .seeking { margin-top: 12px; }
+.hero-lines .seeking::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; border: var(--line) solid var(--ink); border-radius: 50%; background: var(--peri); vertical-align: .05em; }
+/* it copies your email (js/copy-email.js), so it stays ink coloured with just the wavy underline */
+.hero-lines .seeking a { color: inherit; }
+
+/* the "copied" sticker that pops up over an email link */
+.copied-note {
+  position: absolute; z-index: 30; pointer-events: none; white-space: nowrap;
+  padding: 3px 10px 5px; font-family: var(--hand); font-size: 17px; color: var(--on-peri);
+  background: var(--peri); border: var(--line) solid var(--ink); border-radius: 0;
+  box-shadow: 3px 3px 0 var(--ink); rotate: -3deg;
+  opacity: 0; translate: 0 6px; transition: opacity .2s var(--ease-out), translate .3s var(--ease-out);
+}
+.copied-note.is-on { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .copied-note { transition: none; translate: none; } }
+
+.links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 24px; }
+.links.small { font-size: 20px; }
+/* contact links as symbols (the name shows on hover and is read out by screen readers) */
+.links.icons { gap: 4px; }
+.links.icons a {
+  width: 48px; height: 48px; display: grid; place-items: center; color: var(--ink); text-decoration: none;
+  transition: translate .15s, color .2s;
+}
+.links.icons a:hover { translate: 0 -2px; color: var(--link); }
+/* in the hero the first icon lines up with the text above it (each icon sits in a 48px tap area) */
+.hero-info .links.icons { margin-left: -10px; }
+.links.icons svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.links.icons.small a { width: 44px; height: 44px; }
+.links.icons.small svg { width: 26px; height: 26px; }
+
+/* ---------- section titles ---------- */
+section { position: relative; padding-top: 48px; padding-bottom: 24px; }
+h2 { font-size: clamp(34px, 5vw, 44px); margin: 0 0 4px; }
+h2 span { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); padding: 0 .15em; }
+.hint { color: var(--ink-soft); margin: 0 0 8px; font-size: 18px; }
+
+/* ---------- fade on scroll (js/reveal.js) ---------- */
+[data-reveal] {
+  transition: opacity .5s var(--ease-out), translate .5s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+/* faded out: below the screen it waits a little low and rises in. fading out is quicker */
+.js-reveal [data-reveal]:not(.is-in) {
+  opacity: 0; translate: 0 12px;
+  transition-duration: .3s; transition-delay: 0ms;
+}
+/* went off the top: drifts up as it fades, and settles back down when you scroll up to it */
+.js-reveal [data-reveal].is-above:not(.is-in) { translate: 0 -12px; }
+/* never hide something you're tabbing to */
+.js-reveal [data-reveal]:not(.is-in):focus-within { opacity: 1; translate: none; }
+
+/* ---------- projects: an open row of cards ---------- */
+.work-wrap {
+  --card-w: min(520px, calc(100vw - 56px));
+  position: relative;
+}
+.work-row {
+  /* the row runs edge to edge, lines up with the text, and fades out into the margins */
+  list-style: none; display: flex; gap: 28px;
+  /* the bottom padding leaves room for cards fading in (they start 12px low) and hidden captions
+     (8px low), and the negative margin takes that extra room back out of the page layout */
+  margin: 16px calc(-1 * var(--gutter-r)) -8px calc(-1 * var(--gutter)); padding: 16px var(--gutter-r) 20px var(--gutter);
+  scroll-padding-inline: var(--gutter) var(--gutter-r); scroll-snap-type: x proximity;
+  /* sideways only. without overflow-y: hidden the row also scrolls up and down by the few pixels
+     that stick out, and a mouse wheel or trackpad over a card gets stuck scrolling the row
+     instead of the page */
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+  --fade-r: min(var(--gutter-r), 140px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--gutter), #000 calc(100% - var(--fade-r)), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 var(--gutter), #000 calc(100% - var(--fade-r)), transparent);
+}
+.work-row::-webkit-scrollbar { display: none; }
+.work-row.is-dragging { scroll-snap-type: none; cursor: grabbing; -webkit-user-select: none; user-select: none; }
+
+.work-card { position: relative; flex: none; width: var(--card-w); scroll-snap-align: start; }
+.work-frame {
+  aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden;
+  background: color-mix(in var(--tint-space), var(--tint, var(--peri)) var(--tint-mix), var(--tint-base));
+  border: var(--line) solid var(--ink); border-radius: 0;
+  box-shadow: 5px 5px 0 var(--peri);
+  transition: translate .35s var(--ease-out), box-shadow .35s var(--ease-out);
+}
+.work-drawing { width: 40%; rotate: -6deg; transition: rotate .45s var(--ease-out), scale .45s var(--ease-out); }
+.work-shot { width: 100%; height: 100%; object-fit: cover; display: block; }
+.work-card:hover .work-frame { translate: 0 -4px; box-shadow: 6px 9px 0 var(--peri); }
+.work-card:hover .work-drawing { rotate: 4deg; scale: 1.06; }
+
+.work-caption { display: grid; gap: 8px; padding: 16px 4px 0; }
+.work-caption h3 { margin: 0; font-size: 28px; line-height: 1.1; }
+.work-about { margin: 0; }
+.work-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--ink-soft); font-size: 17px; }
+.work-stamp {
+  display: inline-block; padding: 0 8px 2px; font-size: 16px; color: var(--link);
+  border: var(--line) solid var(--link); border-radius: 0; rotate: -3deg;
+}
+.work-links { margin: 0; display: flex; gap: 16px; }
+.work-link { color: inherit; text-decoration: none; }
+a.work-frame { text-decoration: none; }
+.work-row a { -webkit-user-drag: none; }
+
+/* like a gallery: the title is always there, the details under it fade in when you hover
+   (all of it is always shown on touch screens) */
+@media (hover: hover) {
+  .work-caption > :not(h3) { opacity: 0; translate: 0 8px; transition: opacity .3s var(--ease-out), translate .3s var(--ease-out); }
+  .work-card:hover .work-caption > *, .work-card:focus-within .work-caption > * { opacity: 1; translate: 0 0; }
+}
+
+/* arrows sit in the margins, level with the middle of the cards. touch screens just swipe */
+.work-arrow {
+  position: absolute; z-index: 2; top: calc(16px + var(--card-w) * 10 / 16 / 2); translate: 0 -50%;
+  width: 48px; height: 44px; padding: 0; display: grid; place-items: center;
+  background: none; color: var(--ink); border: 0; border-radius: 0;
+  cursor: pointer; transition: opacity .25s var(--ease-out), color .15s, scale .12s var(--ease-out);
+}
+.work-arrow:hover { color: var(--link); }
+.work-arrow:active { scale: .97; }
+/* the arrow and close icons, drawn like the toolbar's */
+.work-arrow svg, .lb-controls svg, .lb-close svg { display: block; width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.work-arrow.prev { left: calc(12px - var(--gutter)); }
+.work-arrow.next { right: calc(12px - var(--gutter-r)); }
+.work-arrow:disabled { opacity: 0; pointer-events: none; }
+@media (hover: none) { .work-arrow { display: none; } }
+
+/* ---------- gallery: an endless canvas of photos ---------- */
+.linkish {
+  background: none; border: 0; padding: 0; font: inherit; color: var(--link); cursor: pointer;
+  text-decoration: underline wavy var(--peri); text-underline-offset: 5px; text-decoration-thickness: 2px;
+}
+.linkish:hover { text-decoration-color: var(--link); }
+
+.gallery-canvas {
+  position: relative; height: clamp(380px, 72vh, 700px); margin: 48px calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter));
+  overflow: hidden; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none;
+}
+.gallery-canvas.is-dragging { cursor: grabbing; }
+/* soft edges: the photos fade into the page on every side */
+.gallery-canvas::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(to right, var(--paper), transparent 90px),
+    linear-gradient(to left, var(--paper), transparent 90px),
+    linear-gradient(to bottom, var(--paper), transparent 70px),
+    linear-gradient(to top, var(--paper), transparent 70px);
+}
+.gallery-plane { position: absolute; top: 0; left: 0; will-change: transform; }
+.g-tile { position: absolute; }
+.g-photo {
+  position: absolute; margin: 0; padding: 8px 8px 28px; background: #fff; /* a polaroid: the bottom edge is wider */
+  border: var(--line) solid var(--ink); border-radius: 0; box-shadow: 3px 4px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+  cursor: pointer; transition: translate .25s var(--ease-out), box-shadow .25s var(--ease-out);
+}
+.g-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #eee; pointer-events: none; }
+.g-photo::before { /* a strip of periwinkle tape */
+  content: ""; position: absolute; top: -12px; left: 50%; width: 38%; height: 22px; translate: -50% 0; rotate: -4deg;
+  background: var(--peri); opacity: .85; border: var(--line) solid rgba(29,29,31,.3);
+}
+@media (hover: hover) {
+  .gallery-canvas:not(.is-dragging) .g-photo:hover { translate: 0 -4px; z-index: 1; box-shadow: 4px 8px 0 color-mix(in srgb, var(--ink) 14%, transparent); }
+}
+
+/* lightbox */
+.has-lightbox { overflow: hidden; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px;
+  background: color-mix(in srgb, var(--paper) 86%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; transition: opacity .25s var(--ease-out);
+}
+.lightbox[hidden] { display: none; }
+.lightbox.is-open { opacity: 1; }
+.lb-inner {
+  position: relative; width: min(560px, 100%); max-height: 100%; overflow-y: auto;
+  display: grid; justify-items: center; gap: 16px; padding: 56px 8px 8px;
+  scale: .96; transition: scale .3s var(--ease-out);
+}
+.lightbox.is-open .lb-inner { scale: 1; }
+.lb-photo { position: relative; margin: 0; padding: 12px 12px 16px; background: #fff; border: var(--line) solid var(--ink); border-radius: 0; rotate: -1.5deg; }
+.lb-photo img { display: block; max-width: 100%; max-height: 62vh; width: auto; height: auto; }
+.lb-photo::before {
+  content: ""; position: absolute; top: -14px; left: 50%; width: 34%; height: 26px; translate: -50% 0; rotate: 3deg;
+  background: var(--peri); opacity: .85; border: var(--line) solid rgba(29,29,31,.3);
+}
+.lb-controls { display: flex; align-items: center; gap: 16px; }
+.lb-controls span { min-width: 70px; text-align: center; color: var(--ink-soft); }
+.lb-controls button, .lb-close {
+  width: 48px; height: 44px; padding: 0; display: grid; place-items: center;
+  background: none; color: var(--ink); border: 0; border-radius: 0; cursor: pointer;
+  transition: color .15s, scale .12s var(--ease-out);
+}
+.lb-controls button:hover, .lb-close:hover { color: var(--link); }
+.lb-controls button:active, .lb-close:active { scale: .97; }
+.lb-close { position: absolute; top: 0; right: 0; }
+
+/* ---------- footer: the wavy line runs the whole width of the screen, everything in it centred ---------- */
+.footer.wrap { max-width: none; margin-left: 0; margin-right: 0; }
+.footer {
+  margin-top: 56px; padding-top: 28px; padding-bottom: 40px;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 10'%3E%3Cpath d='M0 5q10-7 20 0t20 0 20 0 20 0' fill='none' stroke='%23ccccff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x top / 80px 10px;
+}
+.footer p { margin: 0; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 720px) {
+  .hero.wrap { padding-right: 16px; }
+  .gallery-canvas { height: 62vh; margin-top: 32px; }
+  .gallery-canvas::after {
+    background:
+      linear-gradient(to right, var(--paper), transparent 28px),
+      linear-gradient(to left, var(--paper), transparent 28px),
+      linear-gradient(to bottom, var(--paper), transparent 44px),
+      linear-gradient(to top, var(--paper), transparent 44px);
+  }
+  .g-photo { padding: 6px 6px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
+  .underline path { stroke-dashoffset: 0; }
+  html { scroll-behavior: auto; }
+}

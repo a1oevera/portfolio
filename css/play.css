@@ -1,0 +1,159 @@
+/* the fun layer: top-right buttons, draw mode and the fidgets */
+
+/* ---------- top-right buttons ---------- */
+.top-tools {
+  position: fixed; top: 12px; right: 12px; z-index: 50;
+  display: flex; align-items: center; gap: 4px;
+}
+/* every icon button on the site is just its icon: no box. it lifts and turns blue on hover */
+.tool {
+  width: 48px; height: 48px; padding: 0; display: grid; place-items: center;
+  background: none; color: var(--ink); border: 0; border-radius: 0; cursor: pointer;
+  transition: translate .15s var(--ease-out), scale .12s var(--ease-out), color .2s;
+}
+.tool:hover { translate: 0 -2px; color: var(--link); }
+.tool:active { scale: .97; }
+.tool svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+#draw-toggle[aria-pressed="true"] { color: var(--link); }
+#sound-toggle[aria-pressed="false"] .if-on,
+#sound-toggle[aria-pressed="true"] .if-off { display: none; }
+#sound-toggle[aria-pressed="false"] { color: var(--ink-soft); }
+:root[data-theme="dark"] #theme-toggle .moon,
+:root:not([data-theme="dark"]) #theme-toggle .sun { display: none; }
+
+/* ---------- draw mode ---------- */
+/* the ink sits under everything on the page (z-index -1), so it goes beneath cards, photos and text */
+#doodles {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+  pointer-events: none; overflow: visible;
+}
+/* while drawing, this clear pad over the page catches the pen */
+#doodle-pad { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 45; display: none; }
+.doodle { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+body.is-drawing { -webkit-user-select: none; user-select: none; }
+body.is-drawing #doodle-pad {
+  display: block; touch-action: none;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L7.5 20z' fill='%23ffffff'/%3E%3Cpath d='M13.5 7l3.5 3.5'/%3E%3C/svg%3E") 3 21, crosshair;
+}
+.doodle-text { font-family: var(--hand); stroke: none; white-space: pre; }
+body.is-drawing .doodle { pointer-events: visiblePainted; }
+body.is-drawing.is-erasing #doodle-pad { cursor: cell; }
+body.is-drawing.is-texting #doodle-pad { cursor: text; }
+
+.draw-palette {
+  position: fixed; left: 50%; bottom: 16px; translate: -50% 0; z-index: 55;
+  width: max-content; max-width: calc(100vw - 16px);
+  background: var(--paper); border: var(--line) solid var(--ink); border-radius: 0;
+  box-shadow: 4px 4px 0 var(--peri); padding: 8px 12px 12px;
+}
+.draw-palette[hidden] { display: none; }
+.draw-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; }
+.draw-palette button {
+  width: 38px; height: 38px; padding: 0; display: grid; place-items: center;
+  background: none; color: var(--ink); border: var(--line) solid transparent; border-radius: 0; cursor: pointer;
+}
+.draw-palette button:hover { background: color-mix(in srgb, var(--hl) 45%, transparent); }
+.draw-palette button[aria-pressed="true"] { border-color: var(--ink); }
+.draw-palette .dot::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--c); border: var(--line) solid var(--ink); }
+.draw-palette .size i { display: block; width: calc(var(--s) + 4px); height: calc(var(--s) + 4px); border-radius: 50%; background: var(--ink); }
+.draw-palette svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.draw-palette .text-btn { width: auto; padding: 0 12px; font-size: 19px; }
+.draw-palette .done { background: var(--hl); border-color: var(--ink); }
+/* write in vera's font */
+.draw-type { margin-top: 8px; padding-top: 8px; border-top: var(--line) dashed color-mix(in srgb, var(--ink-soft) 50%, transparent); }
+.draw-type-note { margin: 0 0 8px; text-align: center; font-size: 18px; }
+.draw-type-row { display: flex; gap: 8px; align-items: center; }
+.draw-type-input {
+  flex: 1; min-width: 0; height: 40px; padding: 2px 12px 4px;
+  font-family: var(--hand); font-size: 22px; color: var(--ink);
+  background: var(--paper); border: var(--line) solid var(--ink); border-radius: 0;
+}
+.draw-type-input::placeholder { color: var(--ink-soft); }
+.draw-type-input:focus { outline: 3px solid var(--peri); outline-offset: 1px; }
+.draw-palette .type-btn { font-family: var(--hand); font-size: 20px; }
+.draw-palette .sep { width: 2px; height: 24px; margin: 0 4px; background: var(--ink-soft); opacity: .4; border-radius: 0; }
+
+/* ---------- fidgets ---------- */
+.fidget {
+  position: absolute; z-index: 9; display: block; padding: 0;
+  background: none; border: 0; color: inherit; cursor: grab;
+  touch-action: none; -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.fidget:active { cursor: grabbing; }
+/* picked up: it lifts off the page, so its shadow drops further away and a little softer. js/fidgets.js moves it */
+.fidget.is-carried { z-index: 46; scale: 1.07; cursor: grabbing; filter: drop-shadow(16px 22px 3px rgba(25, 20, 60, .16)); }
+:root[data-theme="dark"] .fidget.is-carried { filter: drop-shadow(16px 22px 3px rgba(0, 0, 0, .5)); }
+.fidget img { display: block; width: 100%; pointer-events: none; }
+/* the fidgets are 3d renders (assets/fidgets/) that keep their colours in dark mode. their shadow
+   is on the button, not the picture, so it stays put while the spinner turns. it's the toy's own
+   shape thrown down and to the right by the light at the top left: a dark sliver where it touches
+   the surface, then the cast shadow, with only a hair of softness at the edge */
+.fidget { filter: drop-shadow(1px 1.5px .5px rgba(25, 20, 60, .3)) drop-shadow(5px 7px 1px rgba(25, 20, 60, .2)); }
+:root[data-theme="dark"] .fidget { filter: drop-shadow(1px 1.5px .5px rgba(0, 0, 0, .6)) drop-shadow(5px 7px 1px rgba(0, 0, 0, .5)); }
+.spin-rotor { display: block; }
+.squish { display: block; transform-origin: 50% 92%; }
+
+/* the toy box, beside the info at the top (under it on narrower screens), seen from straight above.
+   the base (frame and felt), the toys lying in it, and the glass lid over them, which slides off to
+   the right (js/fidgets.js). a toy that's been taken out (is-out) goes over everything on the page */
+.toy-box { position: relative; flex: 0 0 auto; width: clamp(300px, 30vw, 460px); aspect-ratio: 4 / 3; }
+.box-base {
+  position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
+  pointer-events: none; -webkit-user-select: none; user-select: none;
+  filter: drop-shadow(1px 1.5px .5px rgba(25, 20, 60, .3)) drop-shadow(6px 8px 1px rgba(25, 20, 60, .2));
+}
+:root[data-theme="dark"] .box-base { filter: drop-shadow(1px 1.5px .5px rgba(0, 0, 0, .6)) drop-shadow(6px 8px 1px rgba(0, 0, 0, .5)); }
+/* the glass: drag it sideways, or press it, and it slides off. js/fidgets.js moves it with transform
+   (translate is the fade-on-scroll's) */
+/* its track reaches from the box to the right edge of the screen (--reach, set by js/fidgets.js) and
+   cuts it off there, so sliding it off never makes the page wider */
+.box-track { position: absolute; z-index: 4; left: 0; top: 0; bottom: 0; right: calc(-1 * var(--reach, 0px)); overflow: hidden; pointer-events: none; }
+.box-glass {
+  position: absolute; left: 0; top: 0; width: calc(100% - var(--reach, 0px)); height: 100%;
+  padding: 0; border: 0; background: none; pointer-events: auto;
+  cursor: grab; touch-action: pan-y; border-radius: 0; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(1px 2px 0 rgba(25, 20, 60, .1));
+}
+.box-glass:focus-visible { outline-offset: -8px; } /* inside, so the track doesn't cut it off */
+.box-glass:active { cursor: grabbing; }
+.box-glass img { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.toy-box .fidget { z-index: 2; }
+.toy-box .fidget.is-out { z-index: 9; }
+.toy-box .fidget.is-carried { z-index: 46; }
+/* where each one lies in the box, as a share of the box's size, so they scale with it */
+.fidget-spinner { left: 9%; top: 11%; width: 33%; rotate: -12deg; }
+.fidget-tangle { left: 45%; top: 13%; width: 27%; aspect-ratio: 1; }
+.fidget-tangle canvas { display: block; width: 100%; height: 100%; }
+.fidget-butter { left: 44%; top: 57%; width: 35%; rotate: -8deg; }
+.fidget-popit { left: 13%; top: 54%; width: 26%; rotate: 10deg; }
+.fidget-needoh { left: 72%; top: 22%; width: 19%; }
+/* the keycap lives in the footer */
+.fidget-clicker { position: relative; width: 84px; }
+
+/* pop-it */
+.popit-body { position: relative; display: block; }
+.bubble { position: absolute; width: 24%; aspect-ratio: 1; translate: -50% -50%; pointer-events: auto; }
+.bubble img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bubble .b-down, .bubble.is-popped .b-up { opacity: 0; }
+.bubble.is-popped .b-down { opacity: 1; }
+.bubble.bump { animation: bump .18s ease-out; }
+@keyframes bump { 45% { scale: .8; } }
+/* all popped: it squeezes in, then bursts out as every bubble springs back up */
+.fidget-popit.is-bigpop .popit-body { animation: bigpop .6s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes bigpop { 28% { scale: .86; } 46% { scale: 1.16; } 70% { scale: .97; } }
+
+/* clicky keycap: the base is drawn on top so the cap slides down behind it */
+.clicker-cap { position: absolute; inset: 0; transition: translate .05s; }
+.clicker-base { position: relative; }
+.fidget-clicker.is-down .clicker-cap { translate: 0 8%; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 720px) {
+  .top-tools { top: 8px; right: 8px; gap: 2px; }
+  .tool { width: 44px; height: 44px; }
+  .tool svg { width: 26px; height: 26px; }
+  .toy-box { width: min(100%, 380px); }
+  .fidget-clicker { width: 70px; }
+  .draw-palette { bottom: 8px; }
+}

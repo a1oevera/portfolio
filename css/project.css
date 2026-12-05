@@ -1,0 +1,57 @@
+/* the page for one project or extra (project.html, filled in by js/project.js).
+   it reuses the card pieces from style.css: .work-frame, .work-meta, .work-stamp, .work-links */
+.pp { padding-top: clamp(64px, 11vh, 112px); }
+.pp-back { font-size: 20px; }
+
+.pp-head { margin: 24px 0; }
+.pp-head > * { margin: 0 0 8px; }
+.pp-title {
+  font-family: var(--title); font-weight: var(--title-weight); letter-spacing: -0.025em;
+  font-size: clamp(44px, 8vw, 76px); line-height: 1.05; margin-bottom: 16px;
+}
+.pp-about { font-size: clamp(21px, 2.6vw, 26px); max-width: 36em; }
+.pp-when { display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--ink-soft); font-size: 18px; }
+.pp-hero { max-width: 760px; }
+
+.pp-section { padding-top: 48px; padding-bottom: 0; max-width: 40em; }
+.pp-section.wide { max-width: none; }
+.pp-section p { margin: 12px 0 0; }
+
+.pp-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; margin-top: 16px; }
+.pp-shot { margin: 0; }
+.pp-shot img, .pp-shot video, .pp-empty {
+  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper);
+  border: var(--line) solid var(--ink); border-radius: 0; box-shadow: 4px 4px 0 var(--peri);
+}
+/* a picture that hasn't been added yet */
+.pp-empty {
+  border-style: dashed; border-color: var(--ink-soft); box-shadow: none;
+  background: color-mix(in var(--tint-space), var(--tint, var(--peri)) calc(var(--tint-mix) / 2), var(--tint-base));
+}
+.pp-shot figcaption { margin-top: 8px; font-size: 18px; }
+/* uncropped (art): each picture keeps its own shape. they still go left to right, row by row,
+   so a process reads in order */
+.pp-shots.uncropped { align-items: start; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.pp-shots.uncropped img { aspect-ratio: auto; height: auto; }
+/* a picture with wide: true takes a whole row to itself */
+.pp-shot.wide { grid-column: 1 / -1; }
+/* columns: n sets how many go across. phones still get one */
+@media (min-width: 720px) {
+  .pp-shots.set-cols { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+}
+
+.pp-next { margin: 56px 0 0; font-size: 22px; }
+
+/* wide screens: the page uses the whole width instead of the homepage's text column. the title and the
+   writing sit on the left with the preview beside them on the right, and the pictures run across both */
+@media (min-width: 1100px) {
+  .pp.wrap {
+    max-width: none; padding-right: var(--gutter);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(40px, 5vw, 88px); align-items: start;
+  }
+  .pp > * { grid-column: 1; }
+  .pp > .pp-back { grid-column: 1 / -1; justify-self: start; }
+  .pp > .pp-section.wide { grid-column: 1 / -1; }
+  .pp > .pp-hero { grid-column: 2; grid-row: 2 / span 3; max-width: none; margin-top: 32px; }
+  .pp-shots { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<!-- placeholder: replace with vera's drawing, same filename. squishes from the bottom centre, then slowly rises -->
+<ellipse cx="72" cy="89" rx="54" ry="5" fill="#1d1d1f" stroke="none" opacity=".12"/>
+<!-- the butter -->
+<path d="M18 44L38 26L126 26L106 44Z" fill="#fff8d4"/>
+<path d="M106 44L126 26L126 66L106 84Z" fill="#f4df88"/>
+<path d="M18 44H106V84H18Z" fill="#fff1a8"/>
+<!-- the paper wrapper, half peeled back -->
+<path d="M58 44L78 26L126 26L126 66L106 84H58Z" fill="#ffffff"/>
+<path d="M106 44L126 26M106 44V84" stroke-width="2.5"/>
+<path d="M58 44L50 37Q47 50 52 62Q48 74 58 84" fill="#ffffff" stroke-width="2.5"/>
+<!-- blue butter label -->
+<path d="M62 52H102V76H62Z" fill="#3d6be0" stroke="#1d1d1f" stroke-width="2.5"/>
+<text x="82" y="68.5" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="7.4" fill="#ffffff" stroke="none">BUTTER</text>
+<path d="M84 31H118L112 37H78Z" fill="#3d6be0" stroke="none"/>
+<path d="M110 50L120 41V56L110 65Z" fill="#3d6be0" stroke="none" opacity=".85"/>
+</svg>

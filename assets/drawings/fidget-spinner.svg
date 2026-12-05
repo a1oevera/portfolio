@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<!-- placeholder: replace with vera's drawing, same filename. keep the centre of the spinner at the centre of the canvas, it rotates around it -->
+<path d="M40.3 30.5 A20 20 0 1 1 79.7 30.5 Q71.3 53.5 95.4 57.7 A20 20 0 1 1 75.7 91.8 Q60.0 73.0 44.3 91.8 A20 20 0 1 1 24.6 57.7 Q48.7 53.5 40.3 30.5Z" fill="#ccccff"/>
+<circle cx="60.0" cy="27.0" r="9" fill="#ffffff"/>
+<circle cx="88.6" cy="76.5" r="9" fill="#ffffff"/>
+<circle cx="31.4" cy="76.5" r="9" fill="#ffffff"/>
+<circle cx="60" cy="60" r="12" fill="#ffffff"/>
+<circle cx="60" cy="60" r="4.5" fill="#ccccff"/>
+</svg>

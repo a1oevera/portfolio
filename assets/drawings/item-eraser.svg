@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<!-- placeholder: an eraser, for the background remover -->
+<path d="M16 60l72-13 4 28-72 13z" fill="#ffffff"/>
+<path d="M16 60l20-15 70-11-18 13"/>
+<path d="M88 47l18-13 4 28-18 13"/>
+<path d="M54 53l34-6 4 28-34 6z" fill="#ccccff"/>
+<path d="M54 53l18-13 34-6-18 13z" fill="#ccccff"/>
+<path d="M88 47l18-13 4 28-18 13z" fill="#ccccff"/>
+</svg>

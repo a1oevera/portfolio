@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+<!-- render: one raised silicone bubble, lit from the top left. crisp: its shadow on the ball is sharp-edged,
+     and the dome has a hard darker crescent and a sharp highlight -->
+<defs>
+  <clipPath id="c"><circle cx="20" cy="20" r="16"/></clipPath>
+</defs>
+<!-- the dome's shadow on the ball -->
+<circle cx="21.8" cy="22.4" r="16" fill="#3c7e61" opacity=".28"/>
+<circle cx="20" cy="20" r="16" fill="#a5dfc5"/>
+<g clip-path="url(#c)">
+  <circle cx="20" cy="20" r="16" fill="none" stroke="#cdf2e2" stroke-width="2"/>
+  <circle cx="17.2" cy="16.8" r="16" fill="#ddf7eb"/>
+</g>
+<circle cx="20" cy="20" r="15.6" fill="none" stroke="#7bc1a3" stroke-opacity=".6" stroke-width=".8"/>
+<ellipse cx="14.5" cy="13.5" rx="4.4" ry="2.6" fill="#fff" opacity=".95" transform="rotate(-38 14.5 13.5)"/>
+</svg>

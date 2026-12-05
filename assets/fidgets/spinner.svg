@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<!-- render, lit from the top left. the centre of the spinner is the centre of the canvas: it rotates around it.
+     its shadow is added in css (play.css) so it doesn't spin. crisp shading, no blur: the pink body has a
+     light edge along its top left and a dark edge along its bottom right, and the steel has hard bands of reflection -->
+<defs>
+  <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f8"/><stop offset=".42" stop-color="#f4f4f8"/><stop offset=".42" stop-color="#bbbcc8"/><stop offset=".6" stop-color="#bbbcc8"/><stop offset=".6" stop-color="#8b8c9a"/><stop offset="1" stop-color="#8b8c9a"/></linearGradient>
+  <linearGradient id="chrome2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ececf2"/><stop offset=".46" stop-color="#ececf2"/><stop offset=".46" stop-color="#a4a5b2"/><stop offset="1" stop-color="#a4a5b2"/></linearGradient>
+  <clipPath id="shape"><path id="p" d="M40.3 30.5 A20 20 0 1 1 79.7 30.5 Q71.3 53.5 95.4 57.7 A20 20 0 1 1 75.7 91.8 Q60.0 73.0 44.3 91.8 A20 20 0 1 1 24.6 57.7 Q48.7 53.5 40.3 30.5Z"/></clipPath>
+  <clipPath id="lit"><use href="#p" transform="translate(1.6 1.6)"/></clipPath>
+  <clipPath id="capc"><circle cx="60" cy="60" r="9.6"/></clipPath>
+</defs>
+<!-- body: highlight edge, shadow edge, and the pink in between -->
+<use href="#p" fill="#ffd9ea"/>
+<g clip-path="url(#shape)">
+  <use href="#p" fill="#e48ab3" transform="translate(1.6 1.6)"/>
+  <g clip-path="url(#lit)"><use href="#p" fill="#f7b4d2" transform="translate(-2.4 -2.4)"/></g>
+  <ellipse cx="44" cy="40" rx="8" ry="3.4" fill="#fff" opacity=".5" transform="rotate(-62 44 40)"/>
+  <ellipse cx="22" cy="70" rx="6" ry="2.6" fill="#fff" opacity=".4" transform="rotate(-30 22 70)"/>
+</g>
+<use href="#p" fill="none" stroke="#c96a95" stroke-width="1.2"/>
+<!-- the three steel weights, each throwing a sharp shadow onto the body -->
+<g>
+  <circle cx="61.2" cy="28.6" r="11" fill="#6a2a48" opacity=".28"/>
+  <circle cx="60" cy="27" r="11" fill="url(#chrome)"/><circle cx="60" cy="27" r="8.2" fill="url(#chrome2)"/><circle cx="60" cy="27" r="11" fill="none" stroke="#55566a" stroke-width=".7"/>
+  <ellipse cx="56.5" cy="23" rx="3" ry="1.6" fill="#fff" opacity=".95" transform="rotate(-40 56.5 23)"/>
+  <circle cx="89.8" cy="78.1" r="11" fill="#6a2a48" opacity=".28"/>
+  <circle cx="88.6" cy="76.5" r="11" fill="url(#chrome)"/><circle cx="88.6" cy="76.5" r="8.2" fill="url(#chrome2)"/><circle cx="88.6" cy="76.5" r="11" fill="none" stroke="#55566a" stroke-width=".7"/>
+  <ellipse cx="85.1" cy="72.5" rx="3" ry="1.6" fill="#fff" opacity=".95" transform="rotate(-40 85.1 72.5)"/>
+  <circle cx="32.6" cy="78.1" r="11" fill="#6a2a48" opacity=".28"/>
+  <circle cx="31.4" cy="76.5" r="11" fill="url(#chrome)"/><circle cx="31.4" cy="76.5" r="8.2" fill="url(#chrome2)"/><circle cx="31.4" cy="76.5" r="11" fill="none" stroke="#55566a" stroke-width=".7"/>
+  <ellipse cx="27.9" cy="72.5" rx="3" ry="1.6" fill="#fff" opacity=".95" transform="rotate(-40 27.9 72.5)"/>
+</g>
+<!-- centre bearing and its cap -->
+<circle cx="61.2" cy="61.6" r="13.6" fill="#6a2a48" opacity=".28"/>
+<circle cx="60" cy="60" r="13.6" fill="url(#chrome)"/>
+<circle cx="60" cy="60" r="10.4" fill="#2a2a3c"/>
+<circle cx="60" cy="60" r="9.6" fill="#e48fb6"/>
+<g clip-path="url(#capc)"><circle cx="58.2" cy="58" r="9.6" fill="#fbc4dc"/></g>
+<ellipse cx="56.2" cy="55.8" rx="3.4" ry="2" fill="#fff" opacity=".9" transform="rotate(-38 56.2 55.8)"/>
+<circle cx="60" cy="60" r="13.6" fill="none" stroke="#55566a" stroke-width=".7"/>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "_readme": "search + link-preview settings. scripts/build_seo.py turns these into the tags in index.html, sitemap.xml and robots.txt. set url once you have a domain.",
+  "url": "https://verahoang.ca",
+  "name": "Vera Hoang",
+  "title": "vera hoang · systems design engineering @ uwaterloo",
+  "description": "vera hoang: systems design engineering student at the university of waterloo, building firmware for midnight sun solar car. seeking summer 2027 internships.",
+  "image": "assets/og-image.png",
+  "image_alt": "hello, i'm vera: vera hoang's portfolio",
+  "locale": "en_CA",
+  "person": {
+    "jobTitle": "Systems Design Engineering student",
+    "school": "University of Waterloo",
+    "memberOf": "Midnight Sun Solar Car Team",
+    "knowsAbout": ["systems design engineering", "firmware", "ultimate frisbee"]
+  }
+}

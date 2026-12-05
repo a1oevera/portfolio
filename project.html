@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- one page for every project and extra: js/project.js fills it in from js/data.js using ?p=<id> -->
+  <title>vera hoang · project</title>
+  <meta name="description" content="a project by vera hoang, systems design engineering student at the university of waterloo.">
+  <meta name="author" content="Vera Hoang">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    // pick the theme before the page paints: ?theme= in the url, then the visitor's saved choice, then their system setting
+    (function () {
+      var t = new URLSearchParams(location.search).get("theme");
+      if (t !== "light" && t !== "dark") { try { t = localStorage.getItem("theme"); } catch (e) { t = null; } }
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+      // fade-in on load and scroll (js/reveal.js). skipped for reduced motion, and undone if that script never runs
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("js-reveal");
+        setTimeout(function () { if (!window.__revealReady) document.documentElement.classList.remove("js-reveal"); }, 2500);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/font-title.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/play.css">
+  <link rel="stylesheet" href="css/project.css">
+</head>
+<body>
+  <!-- dark mode's drawing colours (see the bottom of the dark mode block in css/style.css) -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="dark-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.549 -0.549 0.1302 0 1.0385  -0.4706 -0.4706 -0.0281 0 1.0399  -1.3725 -1.3725 1.7785 0 1.045  0 0 0 1 0"/></filter></svg>
+  <div class="top-tools">
+    <button class="tool" id="sound-toggle" data-sfx="own" type="button" aria-pressed="true" aria-label="sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="if-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="if-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
+    </button>
+    <button class="tool" id="theme-toggle" data-sfx="own" type="button" aria-label="switch to dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+    </button>
+  </div>
+
+  <main class="wrap pp" id="pp">
+    <a class="pp-back" id="pp-back" href="index.html#projects">← back</a>
+  </main>
+
+  <footer class="wrap footer" data-reveal>
+    <p>© 2026 vera hoang</p>
+    <ul class="links icons small" aria-label="contact">
+      <li><a data-link="email" href="#" aria-label="email" title="email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/></svg></a></li>
+      <li><a data-link="github" href="#" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19.5c-4.3 1.3-4.3-2.2-6-2.7M15 21.5v-3.4a3 3 0 0 0-.8-2.3c2.8-.3 5.7-1.4 5.7-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.5 2.7 5.5 3 5.5 3a4.5 4.5 0 0 0-.1 3.3 4.8 4.8 0 0 0-1.3 3.3c0 4.8 2.9 5.9 5.7 6.2a3 3 0 0 0-.8 2.3v3.4"/></svg></a></li>
+      <li><a data-link="linkedin" href="#" aria-label="linkedin" title="linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M7.5 10.5v6M7.5 7.3v.1M11.5 16.5v-6M11.5 13a2.5 2.5 0 0 1 5 0v3.5"/></svg></a></li>
+      <li><a data-link="instagram" href="#" aria-label="instagram" title="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.1"/></svg></a></li>
+    </ul>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/toolbar.js"></script>
+  <script src="js/project.js"></script>
+  <script src="js/hover-video.js"></script>
+  <script src="js/copy-email.js"></script>
+  <script src="js/reveal.js"></script>
+</body>
+</html>

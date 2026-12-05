@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<!-- realistic render, seen from straight above and lit from the top left: a wooden box lined with
+     periwinkle felt. the glass lid (box-glass.svg, same canvas) runs in the grooves along the top and
+     bottom rails and slides off over the lower right end. the toys lie on the felt -->
+<defs>
+  <linearGradient id="railT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4cb92"/><stop offset="1" stop-color="#e6b072"/></linearGradient>
+  <linearGradient id="railB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99d5e"/><stop offset="1" stop-color="#c98a4c"/></linearGradient>
+  <linearGradient id="railL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0c286"/><stop offset="1" stop-color="#e0a867"/></linearGradient>
+  <linearGradient id="railR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c58547"/><stop offset="1" stop-color="#d39758"/></linearGradient>
+  <filter id="grainH" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".006 .16" numOctaves="3" seed="3"/>
+    <feColorMatrix values="0 0 0 0 .3  0 0 0 0 .15  0 0 0 0 .04  0 0 0 .7 -.26"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="grainV" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".16 .006" numOctaves="3" seed="8"/>
+    <feColorMatrix values="0 0 0 0 .3  0 0 0 0 .15  0 0 0 0 .04  0 0 0 .7 -.26"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <!-- felt: a fine, even fuzz -->
+  <filter id="fuzz" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.2"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="b1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".7"/></filter>
+  <filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
+  <clipPath id="outer"><rect x="4" y="4" width="392" height="292"/></clipPath>
+  <clipPath id="t"><path d="M4 4H396L370 32H30Z"/></clipPath>
+  <clipPath id="b"><path d="M30 268H370L396 296H4Z"/></clipPath>
+  <clipPath id="l"><path d="M4 4L30 32V268L4 296Z"/></clipPath>
+  <clipPath id="r"><path d="M396 4V296L370 268V32Z"/></clipPath>
+</defs>
+
+<!-- the felt floor, with the shadow the top and left walls throw across it -->
+<rect x="30" y="32" width="340" height="236" fill="#6c68d6"/>
+<rect x="30" y="32" width="340" height="236" fill="#000" filter="url(#fuzz)" opacity=".35"/>
+<path d="M30 32H370L362 42H41V259L30 268Z" fill="#1c1858" opacity=".34"/>
+<path d="M369 33V267M31 267H369" stroke="#c9c6ff" stroke-width="1.4" opacity=".35"/>
+
+<!-- the rails, mitred at the corners, grain running along each one -->
+<g clip-path="url(#outer)">
+  <path d="M4 4H396L370 32H30Z" fill="url(#railT)"/>
+  <path d="M30 268H370L396 296H4Z" fill="url(#railB)"/>
+  <path d="M4 4L30 32V268L4 296Z" fill="url(#railL)"/>
+  <path d="M396 4V296L370 268V32Z" fill="url(#railR)"/>
+  <g clip-path="url(#t)"><rect x="0" y="0" width="400" height="34" fill="#000" filter="url(#grainH)"/></g>
+  <g clip-path="url(#b)"><rect x="0" y="266" width="400" height="34" fill="#000" filter="url(#grainH)"/></g>
+  <g clip-path="url(#l)"><rect x="0" y="0" width="32" height="300" fill="#000" filter="url(#grainV)"/></g>
+  <g clip-path="url(#r)"><rect x="368" y="0" width="32" height="300" fill="#000" filter="url(#grainV)"/></g>
+  <!-- mitre joints -->
+  <path d="M4 4L30 32M396 4L370 32M4 296L30 268M396 296L370 268" stroke="#7a4a20" stroke-width="1.2" opacity=".55"/>
+  <!-- the grooves the glass runs in, open at the right end -->
+  <path d="M15 17H400M15 283H400" stroke="#5a3414" stroke-width="2.4" opacity=".65"/>
+  <path d="M15 19.2H400M15 285.2H400" stroke="#ffe2b4" stroke-width="1" opacity=".6"/>
+  <path d="M15 15.6V18.4M15 281.6V284.4" stroke="#5a3414" stroke-width="1.4" opacity=".6"/>
+  <!-- the right end is cut lower so the glass can slide out over it -->
+  <path d="M372 6V294" stroke="#7a4a20" stroke-width="1.4" opacity=".5"/>
+  <!-- edges: the outside catches the light top left, the inside drops away into the box -->
+  <rect x="4.6" y="4.6" width="390.8" height="290.8" fill="none" stroke="#fff6e4" stroke-width="1.2" opacity=".7"/>
+  <rect x="30" y="32" width="340" height="236" fill="none" stroke="#4a2a10" stroke-width="1.6" opacity=".6"/>
+</g>
+</svg>

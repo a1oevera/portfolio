@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<!-- realistic render, seen from above: the toy box's glass lid (same canvas as box-base.svg). a clear pane
+     with a faint green edge, sharp reflections, an etched thumb grip at the left end and a little etched heart -->
+<defs>
+  <clipPath id="pane"><rect x="15" y="14" width="370" height="272"/></clipPath>
+</defs>
+<rect x="15" y="14" width="370" height="272" fill="#e6ecff" fill-opacity=".14"/>
+<g clip-path="url(#pane)">
+  <!-- reflections of a window, crisp like real glass -->
+  <path d="M70 14H150L64 286H-16Z" fill="#fff" opacity=".17"/>
+  <path d="M168 14H188L102 286H82Z" fill="#fff" opacity=".13"/>
+  <path d="M300 14H316L230 286H214Z" fill="#fff" opacity=".07"/>
+  <!-- the thumb grip -->
+  <ellipse cx="36" cy="150" rx="8" ry="26" fill="#fff" opacity=".2"/>
+  <path d="M42 128Q47 150 42 172" fill="none" stroke="#2a2f60" stroke-width="1.4" opacity=".2" stroke-linecap="round"/>
+  <path d="M31 128Q26 150 31 172" fill="none" stroke="#fff" stroke-width="1.4" opacity=".55" stroke-linecap="round"/>
+  <!-- etched heart -->
+  <path d="M360 268C352 262 349 258 349 254C349 251 351 249 354 249C356.5 249 358.5 250.5 360 253C361.5 250.5 363.5 249 366 249C369 249 371 251 371 254C371 258 368 262 360 268Z" fill="#fff" opacity=".3"/>
+</g>
+<!-- the edges: the cut edge of glass looks green, with a bright line just inside where the light catches it -->
+<rect x="15" y="14" width="370" height="272" fill="none" stroke="#9fd6c8" stroke-width="3" opacity=".7"/>
+<rect x="17.5" y="16.5" width="365" height="267" fill="none" stroke="#fff" stroke-width="1" opacity=".75"/>
+<path d="M20 15.2H160" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".95"/>
+<path d="M16.2 20V110" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+</svg>

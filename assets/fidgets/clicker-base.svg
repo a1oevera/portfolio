@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- render: the switch the keycap sits in. same canvas as clicker-cap.svg, drawn on top of the cap -->
+<defs>
+</defs>
+<path d="M12 72L18 66H82L88 72Z" fill="#f7f7fa" stroke="#d0d0da" stroke-width=".8" stroke-linejoin="round"/>
+<!-- the cap's shadow where it sinks into the switch -->
+<ellipse cx="50" cy="67.6" rx="29" ry="1.5" fill="#24235a" opacity=".35"/>
+<path d="M12 72H88L84 90H16Z" fill="#d6d6e0" stroke="#b3b3c0" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M13.5 72.8H86.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

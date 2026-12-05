@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<!-- placeholder: replace with vera's drawing, same filename. squishes from the bottom centre -->
+<ellipse cx="60" cy="110" rx="34" ry="5" fill="#1d1d1f" stroke="none" opacity=".12"/>
+<path d="M14 66c0-27 20-46 46-46s46 19 46 46c0 25-20 41-46 41S14 91 14 66z" fill="#ccccff"/>
+<path d="M30 52c4-12 13-20 24-23" stroke="#ffffff" stroke-width="4"/>
+<circle cx="28" cy="63" r="2.5" fill="#ffffff" stroke="none"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<!-- render: a squishy dough ball, lit from the top left. squishes from the bottom centre. the shading is
+     crisp, no gradients or blur: a hard-edged darker crescent on the side away from the light, a thin
+     rim of light bouncing back into it, and a sharp highlight -->
+<defs>
+  <clipPath id="c"><path id="p" d="M14 66c0-27 20-46 46-46s46 19 46 46c0 25-20 41-46 41S14 91 14 66z"/></clipPath>
+</defs>
+<use href="#p" fill="#8fb3e9"/>
+<g clip-path="url(#c)">
+  <use href="#p" fill="none" stroke="#bcd6f8" stroke-width="3.2"/>
+  <use href="#p" fill="#b8d3f7" transform="translate(-9 -11)"/>
+</g>
+<use href="#p" fill="none" stroke="#6f97d3" stroke-width=".9" opacity=".7"/>
+<ellipse cx="40" cy="40" rx="10" ry="5" fill="#fff" opacity=".8" transform="rotate(-36 40 40)"/>
+<ellipse cx="55" cy="31.5" rx="2.6" ry="1.5" fill="#fff" opacity=".85" transform="rotate(-20 55 31.5)"/>
+</svg>
