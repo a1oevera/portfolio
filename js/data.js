@@ -83,7 +83,7 @@ window.PROJECTS = [
     tech: ["javascript", "chrome extension", "manifest v3"],
     status: "shipped",
     github: "https://github.com/a1oevera/notion-word-counter",
-    live: null,
+    live: "https://chromewebstore.google.com/detail/word-counter-for-notion/diknjakcinncalhokckponofbmeibpjg",
     page: {
       when: "nov 2026",
       role: "solo",
@@ -126,7 +126,7 @@ window.PROJECTS = [
     poster: "assets/projects/sixhearts/homepage.webp",
     drawing: "assets/drawings/item-sticker.svg",
     about: "decluttering for a good cause",
-    tech: ["html", "css", "javascript", "github pages"],
+    tech: ["html", "css", "javascript", "cloudflare"],
     status: "shipped",
     github: "https://github.com/a1oevera/six-hearts-foundation",
     live: "https://sixheartsfoundation.com",
@@ -134,7 +134,7 @@ window.PROJECTS = [
       when: "2026",
       role: "real client · non-profit site",
       why: "sixhearts foundation resells donated goods and gives the proceeds to a rotating roster of charities. it needed a site that explains how that works.",
-      what: "the site covers the mission, how to donate, and the current and upcoming causes, and it's built to be easy for the founder to keep updated. it's plain html, css and javascript on github pages, with a custom domain.",
+      what: "the site covers the mission, how to donate, and the current and upcoming causes, and it's built to be easy for the founder to keep updated. it's plain html, css and javascript on cloudflare, with a custom domain.",
       process: [
         { src: "assets/projects/sixhearts/homepage.webp", caption: "the homepage" },
       ],
